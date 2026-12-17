@@ -727,11 +727,14 @@ footer{
     margin-bottom:1.5rem;
   }
   .hero-name{
-    font-size:clamp(2.6rem,13.5vw,3.8rem);
+    font-size:clamp(2rem,10.5vw,3.8rem);
     margin-bottom:1.8rem;
     line-height:.92;
-    word-break:break-word;
-    overflow-wrap:break-word;
+    word-break:normal;
+    overflow-wrap:normal;
+  }
+  .hero-name .line{
+    white-space:nowrap;
   }
   .hero-bottom{
     flex-direction:column;
