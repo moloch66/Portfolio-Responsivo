@@ -49,3 +49,4 @@ js/glb-scene.js
 *.secret
 *.credentials
 *.token
+dist/
