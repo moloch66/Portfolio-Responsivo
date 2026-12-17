@@ -1,17 +1,51 @@
-# Local dev server — not needed for hosting
-server.cjs
+# Environment variables and secrets (never commit real credentials)
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Private keys, certificates, and credential exports
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+credentials/
+secrets/
+*_credentials.json
+*service-account*.json
+*service_account*.json
+
+# Local application data and backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.local
+config.local.*
+
+# Hosting and local tool state
+.vercel/
+.netlify/
+
+# Dependencies and local dev server
 node_modules/
-
-# Unused assets
-assets/man-hero.png
-assets/foto-cv.png
-assets/models/
-
-# Unused JS files (replaced by current implementation)
-js/three-scene.js
-js/glb-scene.js
+server.cjs
 
 # OS / editor noise
 .DS_Store
 Thumbs.db
 *.log
+
+# Previously excluded local and unused portfolio assets
+assets/man-hero.png
+assets/foto-cv.png
+assets/models/
+js/three-scene.js
+js/glb-scene.js
+
+*.secret
+*.credentials
+*.token

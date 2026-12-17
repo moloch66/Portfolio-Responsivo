@@ -354,34 +354,15 @@ h2.sec-title{
 }
 .filter-btn.active,.filter-btn:hover{color:var(--bg);background:var(--accent);border-color:var(--accent)}
 
-/* carousel wrapper */
 .carousel-track-outer{
-  overflow:hidden;
-  position:relative;
-  margin:3.5rem -3.5rem 0;
-  /* fade edges */
-  mask-image:linear-gradient(to right,transparent 0%,black 6%,black 94%,transparent 100%);
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,black 6%,black 94%,transparent 100%);
+  display:flex;justify-content:flex-start;
+  position:relative;margin:3.5rem 0 0;
 }
-.carousel-track{
-  display:flex;
-  gap:1.1rem;
-  width:max-content;
-  animation:carouselScroll 38s linear infinite;
-  will-change:transform;
-}
-.carousel-track:hover{animation-play-state:paused}
-@keyframes carouselScroll{
-  0%  {transform:translateX(0)}
-  100%{transform:translateX(-50%)}
-}
-@media(prefers-reduced-motion:reduce){
-  .carousel-track{animation:none}
-}
+.carousel-track{display:block;width:100%;animation:none;will-change:auto}
 
 /* card */
 .project-card{
-  width:320px;
+  width:min(100%,420px);
   flex-shrink:0;
   background:var(--surface);
   border:1px solid var(--border2);
@@ -410,20 +391,12 @@ h2.sec-title{
   border-bottom:1px solid var(--border);
 }
 .proj-thumb img{
-  width:100%;height:100%;object-fit:cover;
-  transform:scale(1.06);
+  width:100%;height:100%;object-fit:contain;padding:2rem;
+  transform:scale(1);
   transition:transform .7s cubic-bezier(.25,1,.5,1),filter .4s;
-  filter:brightness(.62) saturate(.75);
+  filter:none;
 }
-.project-card:hover .proj-thumb img{transform:scale(1);filter:brightness(.82) saturate(1)}
-
-/* card body */
-.proj-body{padding:1.35rem 1.5rem 1.55rem}
-.proj-header{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.6rem}
-.proj-num{
-  font-family:'Unbounded',sans-serif;
-  font-size:.65rem;color:var(--accent);letter-spacing:.16em;
-}
+.project-card:hover .proj-thumb img{transform:scale(1);filter:none}
 .proj-link-icon{
   color:var(--text3);transition:color .2s,transform .25s;
   display:flex;align-items:center;
@@ -717,7 +690,7 @@ footer{
   section.sec{padding:4.5rem 1.8rem}
   #hero{padding:0 1.8rem 4rem}
   .about-grid{grid-template-columns:1fr;gap:3rem}
-  .carousel-track-outer{margin:2.5rem -1.8rem 0}
+  .carousel-track-outer{margin:2.5rem 0 0}
   footer{flex-direction:column;gap:1rem;text-align:center}
   .footer-links{justify-content:center}
   #contact{min-height:28vh;padding:4rem 1.8rem}
@@ -985,7 +958,7 @@ footer{
       </div>
     </div>
     <div class="journey-item reveal reveal-delay-2">
-      <div class="journey-card" style="border-color:rgba(200,245,96,.2);background:rgba(200,245,96,.018)">
+      <div class="journey-card">
         <div class="journey-period">2025 — 2026</div>
         <div class="journey-org">Companhia de Tecnologia da Informação de Minas Gerais</div>
         <div class="journey-role">UX Designer</div>
@@ -994,7 +967,7 @@ footer{
       </div>
     </div>
     <div class="journey-item reveal reveal-delay-2">
-      <div class="journey-card">
+      <div class="journey-card" style="border-color:rgba(200,245,96,.2);background:rgba(200,245,96,.018)">
         <div class="journey-period">2026 — 2028</div>
         <div class="journey-org">Graduação</div>
         <div class="journey-role">Inteligência Artificial</div>
@@ -1015,7 +988,7 @@ footer{
 
   <div class="carousel-track-outer reveal">
     <div class="carousel-track" id="carousel-track">
-      <article class="project-card" onclick="window.open('https://github.com/moloch66/barbearia','_blank','noopener')">
+      <article class="project-card" onclick="window.open('https://barbearia-ca5n.vercel.app/','_blank','noopener')">
         <div class="proj-thumb">
           <img src="assets/barbearia-logo.png" alt="Sistema de gestão para barbearia" loading="lazy" width="640" height="420">
         </div>
@@ -1030,15 +1003,6 @@ footer{
             <span class="proj-cat">Front-End · React · Node.js</span>
             <span class="proj-year">2026</span>
           </div>
-        </div>
-      </article>
-      <article class="project-card" aria-hidden="true" onclick="window.open('https://github.com/moloch66/barbearia','_blank','noopener')">
-        <div class="proj-thumb"><img src="assets/barbearia-logo.png" alt="" loading="lazy" width="640" height="420"></div>
-        <div class="proj-body">
-          <div class="proj-header"><span class="proj-num">01</span></div>
-          <div class="proj-title">Sistema para Barbearia</div>
-          <p class="proj-desc">Plataforma web para barbearias, criada com React e Node.js, com foco em uma experiência simples para clientes e gestão do negócio.</p>
-          <div class="proj-footer"><span class="proj-cat">Front-End · React · Node.js</span><span class="proj-year">2026</span></div>
         </div>
       </article>
     </div>
@@ -1163,31 +1127,6 @@ const skillObs = new IntersectionObserver(entries=>{
   });
 },{threshold:.2});
 document.querySelectorAll('.about-right').forEach(el=>skillObs.observe(el));
-
-// ── CAROUSEL: pause on hover, resume on leave (já tratado via CSS)
-// Drag-to-scroll manual (desktop)
-(function(){
-  const track = document.getElementById('carousel-track');
-  if(!track) return;
-  let isDragging=false, startX=0, scrollLeft=0, animPaused=false;
-  track.addEventListener('mousedown', e=>{
-    isDragging=true; startX=e.pageX; scrollLeft=track.parentElement.scrollLeft;
-    track.style.animationPlayState='paused'; animPaused=true;
-    track.style.cursor='grabbing';
-  });
-  document.addEventListener('mouseup',()=>{
-    if(!isDragging) return;
-    isDragging=false; track.style.cursor='';
-    // resume after short idle
-    setTimeout(()=>{ track.style.animationPlayState=''; animPaused=false; },800);
-  });
-  document.addEventListener('mousemove', e=>{
-    if(!isDragging) return;
-    e.preventDefault();
-    const x=e.pageX-startX;
-    track.parentElement.scrollLeft=scrollLeft-x;
-  });
-})();
 
 // ── HERO GRID interactive cells
 (function(){
