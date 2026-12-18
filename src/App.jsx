@@ -220,6 +220,7 @@ function SiteChrome() {
           <a href="#contact">Contato</a>
         </nav>
         <div className="header-actions">
+          <a href="https://wa.me/5531986961461" className="nav-cta" target="_blank" rel="noopener">Entrar em contato</a>
           <button
             type="button"
             className="theme-toggle"
@@ -240,12 +241,7 @@ function SiteChrome() {
                 </svg>
               )}
             </span>
-            <span className="theme-toggle-label">{isLightTheme ? "Claro" : "Escuro"}</span>
-            <span className="theme-toggle-track" aria-hidden="true">
-              <span className="theme-toggle-thumb" />
-            </span>
           </button>
-          <a href="https://wa.me/5531986961461" className="nav-cta" target="_blank" rel="noopener">Entrar em contato</a>
         </div>
       </header>
     </>
