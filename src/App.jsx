@@ -181,6 +181,20 @@ function usePortfolioEffects() {
 }
 
 function SiteChrome() {
+  const [isLightTheme, setIsLightTheme] = React.useState(
+    () => document.documentElement.dataset.theme === "light",
+  );
+
+  const toggleTheme = () => {
+    const nextTheme = isLightTheme ? "dark" : "light";
+    document.documentElement.dataset.theme = nextTheme;
+    window.localStorage.setItem("portfolio-theme", nextTheme);
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", nextTheme === "light" ? "#f4f5f0" : "#050608");
+    setIsLightTheme(nextTheme === "light");
+  };
+
   return (
     <>
       <div id="cur"></div>
@@ -205,7 +219,34 @@ function SiteChrome() {
           <a href="#skills">Skills</a>
           <a href="#contact">Contato</a>
         </nav>
-        <a href="https://wa.me/5531986961461" className="nav-cta" target="_blank" rel="noopener">Entrar em contato</a>
+        <div className="header-actions">
+          <button
+            type="button"
+            className="theme-toggle"
+            onClick={toggleTheme}
+            aria-label={`Ativar modo ${isLightTheme ? "escuro" : "claro"}`}
+            aria-pressed={isLightTheme}
+            title={`Ativar modo ${isLightTheme ? "escuro" : "claro"}`}
+          >
+            <span className="theme-toggle-icon" aria-hidden="true">
+              {isLightTheme ? (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                  <path d="M20.9 13A8.5 8.5 0 0 1 11 3.1 8.5 8.5 0 1 0 20.9 13Z" />
+                </svg>
+              ) : (
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7">
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+                </svg>
+              )}
+            </span>
+            <span className="theme-toggle-label">{isLightTheme ? "Claro" : "Escuro"}</span>
+            <span className="theme-toggle-track" aria-hidden="true">
+              <span className="theme-toggle-thumb" />
+            </span>
+          </button>
+          <a href="https://wa.me/5531986961461" className="nav-cta" target="_blank" rel="noopener">Entrar em contato</a>
+        </div>
       </header>
     </>
   );
@@ -408,7 +449,7 @@ function JourneySection() {
             </div>
           </div>
           <div className="journey-item reveal reveal-delay-2">
-            <div className="journey-card" style={{ borderColor: "rgba(200,245,96,.2)", background: "rgba(200,245,96,.018)" }}>
+            <div className="journey-card journey-card-current">
               <div className="journey-period">2026 — 2028</div>
               <div className="journey-org">Graduação</div>
               <div className="journey-role">Inteligência Artificial</div>
