@@ -391,18 +391,6 @@ function AboutSection() {
                 <div className="skill-track"><div className="skill-fill" data-w=".78"></div></div>
               </div>
             </div>
-            <div className="tags-grid" style={{ marginTop: "2rem" }}>
-              <span className="tag-pill">HTML/CSS</span>
-              <span className="tag-pill">JavaScript</span>
-              <span className="tag-pill">React</span>
-              <span className="tag-pill">Node.js</span>
-              <span className="tag-pill">Git & GitHub</span>
-              <span className="tag-pill">Node.js</span>
-              <span className="tag-pill">UX/UI Design</span>
-              <span className="tag-pill">HTML/CSS</span>
-              <span className="tag-pill">Pesquisa UX</span>
-              <span className="tag-pill">Acessibilidade Web</span>
-            </div>
           </div>
         </div>
       </section>
